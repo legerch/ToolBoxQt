@@ -15,6 +15,9 @@ Custom [_toolbox_][repo-home] containing multiple classes that can be useful whe
   - [2.2. Dependencies](#22-dependencies)
 - [3. How to build](#3-how-to-build)
   - [3.1. CMake Usage](#31-cmake-usage)
+    - [3.1.1. Find library](#311-find-library)
+    - [3.1.2. Link library](#312-link-library)
+    - [3.1.3. Install library](#313-install-library)
   - [3.2. CMake options](#32-cmake-options)
 - [4. How to use](#4-how-to-use)
   - [4.1. Usage](#41-usage)
@@ -70,23 +73,53 @@ Below, list of required dependencies:
 
 # 3. How to build
 ## 3.1. CMake Usage
+### 3.1.1. Find library
 
-This library can be use as an _embedded library_ in a subdirectory of your project (like a _git submodule_ for example) :
-1. In the **root** CMakeLists, add instructions :
+This library can be retrieved by two ways:
+- **As an embedded library**: library is put in a subdirectory of your project (like a _git submodule_ for example). In the **root** CMakeLists, add instructions :
 ```cmake
 add_subdirectory(toolboxqt) # Or if library is put in a folder "dependencies" : add_subdirectory(dependencies/toolboxqt)
 ```
 
-2. In the **application/library** CMakeLists, add instructions :
+- **As an installed library**: library has been installed (see [install library][anchor-cmake-install] section). In the **application/library** CMakeLists, add instructions (`<install-dir>` must be part of `CMAKE_PREFIX_PATH`) :
+```cmake
+find_package(toolboxqt)
+```
+
+### 3.1.2. Link library
+
+Whatever the way used to retrieve the library, its target is named `toolboxqt::toolboxqt`. In the **application/library** CMakeLists, add instructions :
 ```cmake
 # Link needed libraries
-target_link_libraries(${PROJECT_NAME} PRIVATE toolboxqt)
+target_link_libraries(${PROJECT_NAME} PRIVATE toolboxqt::toolboxqt)
 ```
+
+### 3.1.3. Install library
+
+Installation is only performed on explicit call (see option `TOOLBOXQT_INSTALL` in [CMake options][anchor-cmake-opts]) :
+```shell
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+cmake --install build --config Release --prefix <install-dir>
+```
+
+> [!NOTE]
+> `--config` is needed by multi-configuration generators (like _Visual Studio_), `CMAKE_BUILD_TYPE` is used by others (like _Ninja_ or _Makefiles_). Using both allow to have commands working with all generators.
+
+Installed files are:
+- `<install-dir>/bin/`: Shared library (Windows `.dll`)
+- `<install-dir>/lib/`: Shared library (Linux `.so`, macOS `.dylib`), import library (Windows `.lib`) or static library (`.a`, Windows `.lib`)
+- `<install-dir>/include/toolboxqt/`: Public headers
+- `<install-dir>/lib/cmake/toolboxqt/`: CMake package files, used by `find_package()`
+
+> [!NOTE]
+> _Debug_ binaries use a `d` suffix (example: `toolboxqtd.dll`), so _Debug_ and _Release_ versions can be installed in the same directory (same convention than _Qt_).
 
 ## 3.2. CMake options
 
 This library provide some **CMake** build options:
-- _No CMake options currently available_
+- `TOOLBOXQT_INSTALL`: Enable install rules (`cmake --install`). Default to `ON` when library is the main project, `OFF` when used via `add_subdirectory()` (avoid to install library headers/binaries along with parent project).
+- `TOOLBOXQT_BUILD_SHARED`: Build as shared library. Default to value of `BUILD_SHARED_LIBS` if set, `ON` otherwise.
 
 # 4. How to use
 ## 4.1. Usage
@@ -146,6 +179,7 @@ This library is licensed under [MIT license][repo-license-url].
 <!-- Anchor of this page -->
 [anchor-platforms]: #12-supported-platforms
 [anchor-cmake-opts]: #32-cmake-options
+[anchor-cmake-install]: #313-install-library
 
 <!-- Links of this repository -->
 [repo-home]: https://github.com/legerch/ToolBoxQt
