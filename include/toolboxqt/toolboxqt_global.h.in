@@ -2,11 +2,11 @@
 #define TOOLBOXQT_GLOBAL_H
 
 /*!
- * \file toolboxqt_global.h
+ * \file
  *
  * \note
  * Based on <a href="https://github.com/legerch/projects-template">Projects template repository</a>.
- * Template file version: 2025-07-24
+ * Template file version: 2026-12-07
  */
 
 #include <QtGlobal>
@@ -14,16 +14,19 @@
 /**********************************
  * Library informations
  *********************************/
-#define TOOLBOXQT_INFO_ID     "@PROJECT_NAME@"
-#define TOOLBOXQT_INFO_NAME   "@PRJ_READABLE_NAME@"
+#define TOOLBOXQT_INFO_ID             "@PROJECT_NAME@"
+#define TOOLBOXQT_INFO_NAME           "@PRJ_READABLE_NAME@"
+#define TOOLBOXQT_INFO_COMPANY_ID     "@PRJ_COMPANY_ID@"
+#define TOOLBOXQT_INFO_COMPANY_NAME   "@PRJ_COMPANY_NAME@"
 
 /**********************************
  * Version management
  *********************************/
 
 /*!
- * \brief Use to perform compilation version comparaisons
+ * \brief Use to perform compilation version comparisons
  * \details
+ * Each version field must be in range [0, 255]. \n
  * For example:
  * \code{.cpp}
  * #if TOOLBOXQT_VERSION >= TOOLBOXQT_VERSION_ENCODE(1,0,0)
@@ -33,7 +36,7 @@
  * #endif
  * \endcode
  */
-#define TOOLBOXQT_VERSION_ENCODE(major, minor, path)    ((major) * 10000 + (minor) * 100 + (patch))
+#define TOOLBOXQT_VERSION_ENCODE(major, minor, patch)    (((major) << 16) | ((minor) << 8) | (patch))
 
 #define TOOLBOXQT_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
 #define TOOLBOXQT_VERSION_MINOR @PROJECT_VERSION_MINOR@
@@ -48,7 +51,11 @@
 /**********************************
  * Library management
  *********************************/
-#if defined(TOOLBOXQT_LIBRARY_BUILD)
+#cmakedefine TOOLBOXQT_STATIC  /**< Defined by CMake when library is built as static library */
+
+#if defined(TOOLBOXQT_STATIC)
+#  define TOOLBOXQT_EXPORT
+#elif defined(TOOLBOXQT_LIBRARY_BUILD)
 #  define TOOLBOXQT_EXPORT Q_DECL_EXPORT
 #else
 #  define TOOLBOXQT_EXPORT Q_DECL_IMPORT
@@ -58,7 +65,7 @@
  * Deprecations warnings
  *********************************/
 #define TOOLBOXQT_DEPREC              [[deprecated]]          /**< Use to mark a method as deprecated. \n\code{.cpp}TOOLBOXQT_DEPREC void myOldFct(); \endcode */
-#define TOOLBOXQT_DEPREC_X(reason)    [[deprecated(reason)]] 	/**< Use to mark a method as deprecated and specify a reason. \n\code{.cpp}TOOLBOXQT_DEPREC_X("Use myNewFct() instead") void myOldFunc(); \endcode */
+#define TOOLBOXQT_DEPREC_X(reason)    [[deprecated(reason)]]  /**< Use to mark a method as deprecated and specify a reason. \n\code{.cpp}TOOLBOXQT_DEPREC_X("Use myNewFct() instead") void myOldFunc(); \endcode */
 
 /**********************************
  * Custom macros used to detect custom
@@ -68,7 +75,7 @@
  * - GCC: https://gcc.gnu.org/onlinedocs/gcc-13.2.0/cpp/_005f_005fhas_005fbuiltin.html
  * - Clang: https://clang.llvm.org/docs/LanguageExtensions.html#has-builtin
  *********************************/
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__has_builtin)
 #   define TOOLBOXQT_BUILTIN(x)  __has_builtin(x)
 #else
 #   define TOOLBOXQT_BUILTIN(x)  0
@@ -112,7 +119,7 @@
  * Qt Compatibility workaround
  *********************************/
 
- #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 #   define TOOLBOXQT_QTCOMPAT_VARIANT_TYPE(var)    (var.type())
 #else
 #   define TOOLBOXQT_QTCOMPAT_VARIANT_TYPE(var)    (var.metaType())
@@ -123,6 +130,11 @@
 #else
 #   define TOOLBOXQT_QTCOMPAT_STR_VIEW QAnyStringView
 #endif
+
+/**********************************
+ * Helpers
+ *********************************/
+#define TOOLBOXQT_E2I(enumValue)  (static_cast<int>(enumValue))
 
 /*!
  * \endcond

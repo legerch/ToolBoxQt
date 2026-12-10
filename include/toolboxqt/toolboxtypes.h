@@ -1,7 +1,7 @@
 #ifndef TOOLBOXQT_TOOLBOXTYPES_H
 #define TOOLBOXQT_TOOLBOXTYPES_H
 
-#include "toolboxqt_global.h"
+#include "toolboxqt/toolboxqt_global.h"
 
 #include <QObject>
 #include <QVersionNumber>
