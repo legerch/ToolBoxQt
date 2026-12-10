@@ -37,7 +37,7 @@ public:
     virtual int heightForWidth(int width) const override;
     virtual QSize sizeHint() const override;
 
-public slots:
+public Q_SLOTS:
     void resizeEvent(QResizeEvent *event) override;
 
 private:

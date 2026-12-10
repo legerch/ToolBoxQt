@@ -31,7 +31,7 @@ public:
     void setShape(ColorShape shape);
     void setColor(const QColor &color);
 
-signals:
+Q_SIGNALS:
     void sColorChanged(const QColor &color);
 
 protected:

@@ -98,7 +98,7 @@ public:
     void setText(const QString &text);
     void setTimeDoubleClick(int interval = 250);
 
-signals:
+Q_SIGNALS:
     void sClickedSimple();
     void sClickedDouble();
 
