@@ -114,7 +114,12 @@ $(function(){ initResizable(false); });
 </ul>
 </li>
 <li><a class="el" href="#autotoc_md3-how-to-build">3. How to build</a><ul>
-<li><a class="el" href="#autotoc_md31-cmake-usage">3.1. CMake Usage</a></li>
+<li><a class="el" href="#autotoc_md31-cmake-usage">3.1. CMake Usage</a><ul>
+<li><a class="el" href="#autotoc_md311-find-library">3.1.1. Find library</a></li>
+<li><a class="el" href="#autotoc_md312-link-library">3.1.2. Link library</a></li>
+<li><a class="el" href="#autotoc_md313-install-library">3.1.3. Install library</a></li>
+</ul>
+</li>
 <li><a class="el" href="#autotoc_md32-cmake-options">3.2. CMake options</a></li>
 </ul>
 </li>
@@ -193,17 +198,36 @@ Compatible with <b>Qt5.15.x</b>   </td></tr>
 3. How to build</h1>
 <h2><a class="anchor" id="autotoc_md31-cmake-usage"></a>
 3.1. CMake Usage</h2>
-<p>This library can be use as an <em>embedded library</em> in a subdirectory of your project (like a <em>git submodule</em> for example) :</p><ol type="1">
-<li>In the <b>root</b> CMakeLists, add instructions : <div class="fragment"><div class="line">add_subdirectory(toolboxqt) # Or if library is put in a folder &quot;dependencies&quot; : add_subdirectory(dependencies/toolboxqt)</div>
+<h3><a class="anchor" id="autotoc_md311-find-library"></a>
+3.1.1. Find library</h3>
+<p>This library can be retrieved by two ways:</p><ul>
+<li><b>As an embedded library</b>: library is put in a subdirectory of your project (like a <em>git submodule</em> for example). In the <b>root</b> CMakeLists, add instructions : <div class="fragment"><div class="line">add_subdirectory(toolboxqt) # Or if library is put in a folder &quot;dependencies&quot; : add_subdirectory(dependencies/toolboxqt)</div>
 </div><!-- fragment --></li>
-<li>In the <b>application/library</b> CMakeLists, add instructions : <div class="fragment"><div class="line"># Link needed libraries</div>
-<div class="line">target_link_libraries(${PROJECT_NAME} PRIVATE toolboxqt)</div>
+<li><b>As an installed library</b>: library has been installed (see <a class="el" href="#autotoc_md313-install-library">install library</a> section). In the <b>application/library</b> CMakeLists, add instructions (<code>&lt;install-dir&gt;</code> must be part of <code>CMAKE_PREFIX_PATH</code>) : <div class="fragment"><div class="line">find_package(toolboxqt)</div>
 </div><!-- fragment --></li>
-</ol>
+</ul>
+<h3><a class="anchor" id="autotoc_md312-link-library"></a>
+3.1.2. Link library</h3>
+<p>Whatever the way used to retrieve the library, its target is named <code>toolboxqt::toolboxqt</code>. In the <b>application/library</b> CMakeLists, add instructions : </p><div class="fragment"><div class="line"># Link needed libraries</div>
+<div class="line">target_link_libraries(${PROJECT_NAME} PRIVATE toolboxqt::toolboxqt)</div>
+</div><!-- fragment --><h3><a class="anchor" id="autotoc_md313-install-library"></a>
+3.1.3. Install library</h3>
+<p>Installation is only performed on explicit call (see option <code>TOOLBOXQT_INSTALL</code> in <a class="el" href="#autotoc_md32-cmake-options">CMake options</a>) : </p><div class="fragment"><div class="line">cmake -B build -DCMAKE_BUILD_TYPE=Release</div>
+<div class="line">cmake --build build --config Release</div>
+<div class="line">cmake --install build --config Release --prefix &lt;install-dir&gt;</div>
+</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd><code>--config</code> is needed by multi-configuration generators (like <em>Visual Studio</em>), <code>CMAKE_BUILD_TYPE</code> is used by others (like <em>Ninja</em> or <em>Makefiles</em>). Using both allow to have commands working with all generators.</dd></dl>
+<p>Installed files are:</p><ul>
+<li><code>&lt;install-dir&gt;/bin/</code>: Shared library (Windows <code>.dll</code>)</li>
+<li><code>&lt;install-dir&gt;/lib/</code>: Shared library (Linux <code>.so</code>, macOS <code>.dylib</code>), import library (Windows <code>.lib</code>) or static library (<code>.a</code>, Windows <code>.lib</code>)</li>
+<li><code>&lt;install-dir&gt;/include/toolboxqt/</code>: Public headers</li>
+<li><code>&lt;install-dir&gt;/lib/cmake/toolboxqt/</code>: CMake package files, used by <code>find_package()</code></li>
+</ul>
+<dl class="section note"><dt>Note</dt><dd><em>Debug</em> binaries use a <code>d</code> suffix (example: <code>toolboxqtd.dll</code>), so <em>Debug</em> and <em>Release</em> versions can be installed in the same directory (same convention than <em>Qt</em>).</dd></dl>
 <h2><a class="anchor" id="autotoc_md32-cmake-options"></a>
 3.2. CMake options</h2>
 <p>This library provide some <b>CMake</b> build options:</p><ul>
-<li><em>No CMake options currently available</em></li>
+<li><code>TOOLBOXQT_INSTALL</code>: Enable install rules (<code>cmake --install</code>). Default to <code>ON</code> when library is the main project, <code>OFF</code> when used via <code>add_subdirectory()</code> (avoid to install library headers/binaries along with parent project).</li>
+<li><code>TOOLBOXQT_BUILD_SHARED</code>: Build as shared library. Default to value of <code>BUILD_SHARED_LIBS</code> if set, <code>ON</code> otherwise.</li>
 </ul>
 <h1><a class="anchor" id="autotoc_md4-how-to-use"></a>
 4. How to use</h1>

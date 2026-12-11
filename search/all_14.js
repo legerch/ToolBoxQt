@@ -7,5 +7,7 @@ var searchData=
   ['to_20build_4',['3. How to build',['../index.html#autotoc_md3-how-to-build',1,'']]],
   ['to_20use_5',['4. How to use',['../index.html#autotoc_md4-how-to-use',1,'']]],
   ['tohtml_6',['toHtml',['../classtbq_1_1_rich_link.html#a72af461b46ae5c5baee1e0eccf26e73b',1,'tbq::RichLink']]],
-  ['toolbox_20qt_7',['Toolbox Qt',['../index.html',1,'']]]
+  ['toolbox_20qt_7',['Toolbox Qt',['../index.html',1,'']]],
+  ['toolboxqt_5fglobal_2eh_2ein_8',['toolboxqt_global.h.in',['../toolboxqt__global_8h_8in.html',1,'']]],
+  ['toolboxqt_5fversion_5fencode_9',['TOOLBOXQT_VERSION_ENCODE',['../toolboxqt__global_8h_8in.html#af592b8ccb09506a9fbf56387c2f1aa69',1,'toolboxqt_global.h.in']]]
 ];

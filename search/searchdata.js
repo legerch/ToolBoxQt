@@ -3,9 +3,11 @@ var indexSectionsWithContent =
   0: "123456abcdfghilmoqrstuvw",
   1: "abcdfglqrstw",
   2: "t",
-  3: "acdfghilmoqrst",
-  4: "c",
-  5: "qt"
+  3: "t",
+  4: "acdfghilmoqrst",
+  5: "c",
+  6: "t",
+  7: "qt"
 };
 
 var indexSectionNames =
@@ -13,9 +15,11 @@ var indexSectionNames =
   0: "all",
   1: "classes",
   2: "namespaces",
-  3: "functions",
-  4: "typedefs",
-  5: "pages"
+  3: "files",
+  4: "functions",
+  5: "typedefs",
+  6: "defines",
+  7: "pages"
 };
 
 var indexSectionLabels =
@@ -23,8 +27,10 @@ var indexSectionLabels =
   0: "All",
   1: "Classes",
   2: "Namespaces",
-  3: "Functions",
-  4: "Typedefs",
-  5: "Pages"
+  3: "Files",
+  4: "Functions",
+  5: "Typedefs",
+  6: "Macros",
+  7: "Pages"
 };
 
