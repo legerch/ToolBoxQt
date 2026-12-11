@@ -137,7 +137,7 @@ void ColorButton::setColor(const QColor &color)
     m_color = color;
     setToolTip(m_color.name().toUpper());
 
-    emit sColorChanged(m_color);
+    Q_EMIT sColorChanged(m_color);
 }
 
 void ColorButton::paintEvent(TOOLBOXQT_VAR_UNUSED QPaintEvent *event)

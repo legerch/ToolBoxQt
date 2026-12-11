@@ -332,7 +332,7 @@ void BtnPush::eventIsClicked()
     /* Did first click already been fired ? */
     if(m_timerDblClk->isActive()){
         m_timerDblClk->stop();
-        emit sClickedDouble();
+        Q_EMIT sClickedDouble();
 
     }else{
         m_timerDblClk->start();
@@ -341,7 +341,7 @@ void BtnPush::eventIsClicked()
 
 void BtnPush::eventTimeoutDblClk()
 {
-    emit sClickedSimple();
+    Q_EMIT sClickedSimple();
 }
 
 /*****************************/
