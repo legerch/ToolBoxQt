@@ -130,6 +130,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>groupEnd</b> ()</td><
 <tr class="memitem:ace047ae2bddf3429d6e584063f8e7e4d" id="r_ace047ae2bddf3429d6e584063f8e7e4d"><td class="memItemLeft" align="right" valign="top"><a id="ace047ae2bddf3429d6e584063f8e7e4d" name="ace047ae2bddf3429d6e584063f8e7e4d"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>setValue</b> (TOOLBOXQT_QTCOMPAT_STR_VIEW key, const QVariant &amp;value)</td></tr>
 <tr class="separator:ace047ae2bddf3429d6e584063f8e7e4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ef19ddeb2cffce3bc6d673d019802e8" id="r_a7ef19ddeb2cffce3bc6d673d019802e8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ef19ddeb2cffce3bc6d673d019802e8">remove</a> (TOOLBOXQT_QTCOMPAT_STR_VIEW key)</td></tr>
+<tr class="memdesc:a7ef19ddeb2cffce3bc6d673d019802e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Use to remove a setting from <code></code>.ini file.  <br /></td></tr>
+<tr class="separator:a7ef19ddeb2cffce3bc6d673d019802e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af558f78d26a4d704fa8926b587059ee3" id="r_af558f78d26a4d704fa8926b587059ee3"><td class="memItemLeft" align="right" valign="top"><a id="af558f78d26a4d704fa8926b587059ee3" name="af558f78d26a4d704fa8926b587059ee3"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>contains</b> (TOOLBOXQT_QTCOMPAT_STR_VIEW key) const</td></tr>
 <tr class="separator:af558f78d26a4d704fa8926b587059ee3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -334,6 +337,35 @@ We can defines custom ones like this:</p><ul>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Return <code>true</code> if loading succeed.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a2c102835aa9de9af13723f693ce0bedc" title="Use to set custom behaviour before loading settings.">setHooksPreLoadSettings()</a>, <a class="el" href="#a148ab1f30e1f2cac6cacda9a9ccbb36c" title="Use to set custom behaviour after loading settings.">setHooksPostLoadSettings()</a> </dd></dl>
+
+</div>
+</div>
+<a id="a7ef19ddeb2cffce3bc6d673d019802e8" name="a7ef19ddeb2cffce3bc6d673d019802e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ef19ddeb2cffce3bc6d673d019802e8">&#9670;&#160;</a></span>remove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tbq::SettingsIni::remove </td>
+          <td>(</td>
+          <td class="paramtype">TOOLBOXQT_QTCOMPAT_STR_VIEW</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Use to remove a setting from <code></code>.ini file. </p>
+<p>Nothing is done if setting doesn't exist.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">key</td><td>Key of parameter to remove at format <code>section/my_field</code>. <br  />
+If a section name is used, all its settings are removed.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section warning"><dt>Warning</dt><dd>An empty <code>key</code> is ignored (<code>QSettings</code> would remove all settings).</dd></dl>
+<dl class="section see"><dt>See also</dt><dd>setValue() </dd></dl>
 
 </div>
 </div>
