@@ -151,6 +151,27 @@ void SettingsIni::setValue(TOOLBOXQT_QTCOMPAT_STR_VIEW key, const QVariant &valu
     }
 }
 
+/*!
+ * \brief Use to remove a setting from \c .ini file
+ * \details
+ * Nothing is done if setting doesn't exist.
+ *
+ * \param[in] key
+ * Key of parameter to remove at format <tt>section/my_field</tt>. \n
+ * If a section name is used, all its settings are removed.
+ *
+ * \warning
+ * An empty \c key is ignored (\c QSettings would remove all settings).
+ *
+ * \sa setValue()
+ */
+void SettingsIni::remove(TOOLBOXQT_QTCOMPAT_STR_VIEW key)
+{
+    if(m_settings && !key.isEmpty()){
+        m_settings->remove(key);
+    }
+}
+
 bool SettingsIni::contains(TOOLBOXQT_QTCOMPAT_STR_VIEW key) const
 {
     if(m_settings){
