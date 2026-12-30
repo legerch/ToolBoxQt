@@ -38,6 +38,7 @@ Library is separated according to _Qt modules_, current modules and classes are 
   - _tbq::CoreHelper:_ Contains static utilities that can't be associated with proper classes
   - _tbq::RichLink:_ Used to manage an URL with a custom display
   - _tbq::SettingsIni:_ Used to manage INI configuration file
+  - _tbq::SettingsStack:_ Used to manage default settings of an application (INI file) which can be overridden by user ones (another INI file), with migrations between versions
 - **qml:**
   - _tbq::QmlHelper:_ Class containing multiple helpful methods that can be used in QML
 - **widgets:**

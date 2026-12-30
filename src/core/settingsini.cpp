@@ -20,6 +20,9 @@
  * a way to manage other format without settings parameters each time at:
  * https://doc.qt.io/qt-6/qsettings.html#basic-usage
  *
+ * \note
+ * To manage default settings which can be overridden by user, see tbq::SettingsStack.
+ *
  * To use this class in a project, it will be easier to create a \em singleton from it
  * adpated to our specific configuration file. \n
  * This class also allow to have a custom behaviour for \b pre and \b post
@@ -161,14 +164,26 @@ void SettingsIni::setValue(TOOLBOXQT_QTCOMPAT_STR_VIEW key, const QVariant &valu
  * If a section name is used, all its settings are removed.
  *
  * \warning
- * An empty \c key is ignored (\c QSettings would remove all settings).
+ * An empty \c key is ignored, use clear() to remove all settings.
  *
- * \sa setValue()
+ * \sa setValue(), clear()
  */
 void SettingsIni::remove(TOOLBOXQT_QTCOMPAT_STR_VIEW key)
 {
     if(m_settings && !key.isEmpty()){
         m_settings->remove(key);
+    }
+}
+
+/*!
+ * \brief Use to remove all settings from \c .ini file
+ *
+ * \sa remove()
+ */
+void SettingsIni::clear()
+{
+    if(m_settings){
+        m_settings->clear();
     }
 }
 

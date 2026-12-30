@@ -25,6 +25,7 @@ INPUT                   =   README.md \
                             src/core/depinfos.cpp \
                             src/core/richlink.cpp \
                             src/core/settingsini.cpp \
+                            src/core/settingsstack.cpp \
                             \
                             src/qml/qmlhelper.cpp \
                             \
