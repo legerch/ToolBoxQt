@@ -24,6 +24,7 @@ var searchData=
   ['settextwordwrap_21',['setTextWordWrap',['../classtbq_1_1_btn_abstract_word_wrap.html#a73780d4876d1a11e65def8b56dfdf9d5',1,'tbq::BtnAbstractWordWrap']]],
   ['settimedoubleclick_22',['setTimeDoubleClick',['../classtbq_1_1_btn_push.html#aba6b19adafd1ae3708a23a1b15a89bb9',1,'tbq::BtnPush']]],
   ['settingsini_23',['SettingsIni',['../classtbq_1_1_settings_ini.html',1,'tbq']]],
-  ['setvalue_24',['setValue',['../classtbq_1_1_gauge_target.html#a003f5f81b62332dffc61b49f1d1bbb69',1,'tbq::GaugeTarget']]],
-  ['standards_25',['2.1. C++ Standards',['../index.html#autotoc_md21-c-standards',1,'']]]
+  ['settingsstack_24',['SettingsStack',['../classtbq_1_1_settings_stack.html',1,'tbq']]],
+  ['setvalue_25',['setValue',['../classtbq_1_1_settings_stack.html#a3cf0f384be2413c816de27243b1cba87',1,'tbq::SettingsStack::setValue()'],['../classtbq_1_1_gauge_target.html#a003f5f81b62332dffc61b49f1d1bbb69',1,'tbq::GaugeTarget::setValue()']]],
+  ['standards_26',['2.1. C++ Standards',['../index.html#autotoc_md21-c-standards',1,'']]]
 ];

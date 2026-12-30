@@ -133,6 +133,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>setValue</b> (TOOLBOX
 <tr class="memitem:a7ef19ddeb2cffce3bc6d673d019802e8" id="r_a7ef19ddeb2cffce3bc6d673d019802e8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ef19ddeb2cffce3bc6d673d019802e8">remove</a> (TOOLBOXQT_QTCOMPAT_STR_VIEW key)</td></tr>
 <tr class="memdesc:a7ef19ddeb2cffce3bc6d673d019802e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Use to remove a setting from <code></code>.ini file.  <br /></td></tr>
 <tr class="separator:a7ef19ddeb2cffce3bc6d673d019802e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a361ff0ad24e465c78a1bdad7b8d9b10b" id="r_a361ff0ad24e465c78a1bdad7b8d9b10b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a361ff0ad24e465c78a1bdad7b8d9b10b">clear</a> ()</td></tr>
+<tr class="memdesc:a361ff0ad24e465c78a1bdad7b8d9b10b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Use to remove all settings from <code></code>.ini file.  <br /></td></tr>
+<tr class="separator:a361ff0ad24e465c78a1bdad7b8d9b10b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af558f78d26a4d704fa8926b587059ee3" id="r_af558f78d26a4d704fa8926b587059ee3"><td class="memItemLeft" align="right" valign="top"><a id="af558f78d26a4d704fa8926b587059ee3" name="af558f78d26a4d704fa8926b587059ee3"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>contains</b> (TOOLBOXQT_QTCOMPAT_STR_VIEW key) const</td></tr>
 <tr class="separator:af558f78d26a4d704fa8926b587059ee3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -153,7 +156,9 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>contains</b> (TOOLBOX
 <div class="textblock"><p>Class used to manage INI configuration file. </p>
 <p>This class allow to easily manage settings depending on a <code>.ini</code> file. <br  />
 It will allow for example to not have to remember path of configuration file each time we need it !</p>
-<dl class="section note"><dt>Note</dt><dd>Don't use this class if INI format is not mandatory, <code>QSettings</code> already provide a way to manage other format without settings parameters each time at: <a href="https://doc.qt.io/qt-6/qsettings.html#basic-usage">https://doc.qt.io/qt-6/qsettings.html#basic-usage</a></dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Don't use this class if INI format is not mandatory, <code>QSettings</code> already provide a way to manage other format without settings parameters each time at: <a href="https://doc.qt.io/qt-6/qsettings.html#basic-usage">https://doc.qt.io/qt-6/qsettings.html#basic-usage</a></dd>
+<dd>
+To manage default settings which can be overridden by user, see <a class="el" href="classtbq_1_1_settings_stack.html" title="Class used to manage application settings which can be overridden by user.">tbq::SettingsStack</a>.</dd></dl>
 <p>To use this class in a project, it will be easier to create a <em>singleton</em> from it adpated to our specific configuration file. <br  />
 This class also allow to have a custom behaviour for <b>pre</b> and <b>post</b> load operations of the configuration file via <a class="el" href="#a2c102835aa9de9af13723f693ce0bedc" title="Use to set custom behaviour before loading settings.">setHooksPreLoadSettings()</a> and <a class="el" href="#a148ab1f30e1f2cac6cacda9a9ccbb36c" title="Use to set custom behaviour after loading settings.">setHooksPostLoadSettings()</a>. <br  />
 We can defines custom ones like this:</p><ul>
@@ -364,8 +369,28 @@ If a section name is used, all its settings are removed.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section warning"><dt>Warning</dt><dd>An empty <code>key</code> is ignored (<code>QSettings</code> would remove all settings).</dd></dl>
-<dl class="section see"><dt>See also</dt><dd>setValue() </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>An empty <code>key</code> is ignored, use <a class="el" href="#a361ff0ad24e465c78a1bdad7b8d9b10b" title="Use to remove all settings from .ini file.">clear()</a> to remove all settings.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd>setValue(), <a class="el" href="#a361ff0ad24e465c78a1bdad7b8d9b10b" title="Use to remove all settings from .ini file.">clear()</a> </dd></dl>
+
+</div>
+</div>
+<a id="a361ff0ad24e465c78a1bdad7b8d9b10b" name="a361ff0ad24e465c78a1bdad7b8d9b10b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a361ff0ad24e465c78a1bdad7b8d9b10b">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tbq::SettingsIni::clear </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Use to remove all settings from <code></code>.ini file. </p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a7ef19ddeb2cffce3bc6d673d019802e8" title="Use to remove a setting from .ini file.">remove()</a> </dd></dl>
 
 </div>
 </div>

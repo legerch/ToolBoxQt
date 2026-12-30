@@ -13,12 +13,14 @@ var searchData=
   ['getpixmap_10',['getPixmap',['../classtbq_1_1_label_scl.html#a1c3f397ae707cc12226ca19ad18ff2ca',1,'tbq::LabelScl']]],
   ['getpixmapscaled_11',['getPixmapScaled',['../classtbq_1_1_label_scl.html#adb3a6b7a9f73b7ff664dc823835842ae',1,'tbq::LabelScl']]],
   ['getrows_12',['getRows',['../classtbq_1_1_array2_d.html#a77090971411b20a42c86961883bd4924',1,'tbq::Array2D']]],
-  ['getshape_13',['getShape',['../classtbq_1_1_color_button.html#a2dbdc8783895d61223b420913115814f',1,'tbq::ColorButton']]],
-  ['getsize_14',['getSize',['../classtbq_1_1_array2_d.html#a5243d022f3d358e534137618e62d28de',1,'tbq::Array2D']]],
-  ['getstring_15',['getString',['../classtbq_1_1_settings_ini.html#af9b60b189f7c0baffb5606644add60b4',1,'tbq::SettingsIni']]],
-  ['getstyle_16',['getStyle',['../classtbq_1_1_gauge_target.html#a710797dd7a8a8654cd965f9cc5bc7356',1,'tbq::GaugeTarget']]],
-  ['gettext_17',['getText',['../classtbq_1_1_btn_abstract_word_wrap.html#add8a632f35e9503589b6e9c40167a817',1,'tbq::BtnAbstractWordWrap']]],
-  ['gettextdisplayed_18',['getTextDisplayed',['../classtbq_1_1_rich_link.html#a90c2f510266472aacbf5c65cb956d699',1,'tbq::RichLink']]],
-  ['geturl_19',['getUrl',['../classtbq_1_1_rich_link.html#a3b068a456a0ec5d919adbc1944e6bba6',1,'tbq::RichLink']]],
-  ['getvalue_20',['getValue',['../classtbq_1_1_settings_ini.html#abf0c57b827c69fc73531c41280a5b7db',1,'tbq::SettingsIni']]]
+  ['getsettingsuser_13',['getSettingsUser',['../classtbq_1_1_settings_stack.html#a994b4fc162a7e3b421a99926800262fb',1,'tbq::SettingsStack::getSettingsUser()'],['../classtbq_1_1_settings_stack.html#af7a727e38540d6824c0556750173307a',1,'tbq::SettingsStack::getSettingsUser() const']]],
+  ['getshape_14',['getShape',['../classtbq_1_1_color_button.html#a2dbdc8783895d61223b420913115814f',1,'tbq::ColorButton']]],
+  ['getsize_15',['getSize',['../classtbq_1_1_array2_d.html#a5243d022f3d358e534137618e62d28de',1,'tbq::Array2D']]],
+  ['getstring_16',['getString',['../classtbq_1_1_settings_ini.html#af9b60b189f7c0baffb5606644add60b4',1,'tbq::SettingsIni::getString()'],['../classtbq_1_1_settings_stack.html#ac8222d0e58a6af99d826f8b82f320a12',1,'tbq::SettingsStack::getString()']]],
+  ['getstyle_17',['getStyle',['../classtbq_1_1_gauge_target.html#a710797dd7a8a8654cd965f9cc5bc7356',1,'tbq::GaugeTarget']]],
+  ['gettext_18',['getText',['../classtbq_1_1_btn_abstract_word_wrap.html#add8a632f35e9503589b6e9c40167a817',1,'tbq::BtnAbstractWordWrap']]],
+  ['gettextdisplayed_19',['getTextDisplayed',['../classtbq_1_1_rich_link.html#a90c2f510266472aacbf5c65cb956d699',1,'tbq::RichLink']]],
+  ['geturl_20',['getUrl',['../classtbq_1_1_rich_link.html#a3b068a456a0ec5d919adbc1944e6bba6',1,'tbq::RichLink']]],
+  ['getvalue_21',['getValue',['../classtbq_1_1_settings_ini.html#abf0c57b827c69fc73531c41280a5b7db',1,'tbq::SettingsIni::getValue()'],['../classtbq_1_1_settings_stack.html#a1f83c06b918b7f88b8eb5b9455e9bbd3',1,'tbq::SettingsStack::getValue(const QString &amp;key) const']]],
+  ['getversion_22',['getVersion',['../classtbq_1_1_settings_stack.html#a0d2c2f4000eef3263863e8434a3390cc',1,'tbq::SettingsStack']]]
 ];

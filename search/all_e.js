@@ -9,5 +9,5 @@ var searchData=
   ['license_6',['6. License',['../index.html#autotoc_md6-license',1,'']]],
   ['lineeditsetasinputpasswd_7',['lineEditSetAsInputPasswd',['../classtbq_1_1_widget_helper.html#a4811571bbc0b0e4c56d62fdbb0be08dd',1,'tbq::WidgetHelper']]],
   ['link_20library_8',['3.1.2. Link library',['../index.html#autotoc_md312-link-library',1,'']]],
-  ['loadsettings_9',['loadSettings',['../classtbq_1_1_settings_ini.html#ab54fa795702523640b949efeda772eb6',1,'tbq::SettingsIni']]]
+  ['loadsettings_9',['loadSettings',['../classtbq_1_1_settings_ini.html#ab54fa795702523640b949efeda772eb6',1,'tbq::SettingsIni::loadSettings()'],['../classtbq_1_1_settings_stack.html#aa17912124c0026bbaba62f20fc214fbc',1,'tbq::SettingsStack::loadSettings()']]]
 ];
