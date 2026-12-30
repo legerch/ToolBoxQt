@@ -182,6 +182,7 @@ set(PROJECT_HEADERS_PUBLIC
     core/depinfos.h
     core/richlink.h
     core/settingsini.h
+    core/settingsstack.h
 
     qml/qmlhelper.h
 
@@ -209,6 +210,7 @@ set(PROJECT_SOURCES
     core/depinfos.cpp
     core/richlink.cpp
     core/settingsini.cpp
+    core/settingsstack.cpp
 
     qml/qmlhelper.cpp
 
