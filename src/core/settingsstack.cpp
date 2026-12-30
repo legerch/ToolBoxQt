@@ -26,6 +26,13 @@
  * - Into application file, it must be increased each time a migration is added.
  * - Into user file, it is managed by this class.
  *
+ * To use this class in a project, it will be easier to create a \em singleton from it:
+ * - <em>Header file:</em>
+ * \include{lineno} preferencesstack.h
+ *
+ * - <em>Source file:</em>
+ * \include{lineno} preferencesstack.cpp
+ *
  * \note
  * If only one file is needed, use tbq::SettingsIni instead.
  */
